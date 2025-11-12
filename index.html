@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOUSSOLE COMMUNICATION - Demande de travaux</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: white !important;
+          padding: 20px;
+        }
+        .print-only {
+          display: block !important;
+        }
+      }
+
+      .print-only {
+        display: none;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-slide-in {
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .animate-fade-in {
+        animation: fadeIn 0.3s ease-out;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen p-6"
+  >
+    <div class="max-w-7xl mx-auto">
+      <!-- En-tête -->
+
+      <div class="text-center mb-8 animate-slide-in no-print">
+        <img
+          src="logo-boussolle.png"
+          alt="Logo Boussole Communication"
+          class="h-16 mx-auto mb-4"
+        />
+        <h1
+          class="text-6xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3"
+        >
+          BOUSSOLE COMMUNICATION
+        </h1>
+      </div>
+      <h2 class="text-3xl font-semibold text-gray-700">DEMANDE DE TRAVAUX</h2>
+
+      <!-- Message de succès -->
+      <div
+        id="messageSucces"
+        class="hidden bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow-2xl p-6 mb-6 animate-slide-in no-print"
+      >
+        <div class="flex items-center gap-3">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <div>
+            <p class="text-2xl font-bold">✓ Succès !</p>
+            <p class="text-lg opacity-90" id="messageTexte">
+              Votre demande a été enregistrée avec succès.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire (visible par défaut) -->
+      <div
+        id="formulaireContainer"
+        class="bg-white rounded-2xl shadow-2xl p-8 mb-8 border border-gray-200 animate-fade-in no-print"
+      >
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-2xl font-bold text-gray-800" id="titreFormulaire">
+            Nouvelle demande
+          </h3>
+          <button
+            onclick="basculerVue()"
+            class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Voir l'historique
+          </button>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Client -->
+          <div>
+            <label
+              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
+            >
+              Client *
+            </label>
+            <input
+              type="text"
+              id="client"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
+              placeholder="Nom du client"
+            />
+          </div>
+
+          <!-- Date de demande -->
+          <div>
+            <label
+              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
+            >
+              Date de demande *
+            </label>
+            <input
+              type="date"
+              id="dateDemande"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
+            />
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <label
+              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
+            >
+              Contact *
+            </label>
+            <input
+              type="text"
+              id="contact"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
+              placeholder="Téléphone ou Email"
+            />
+          </div>
+
+          <!-- Travaux demandé -->
+          <div>
+            <label
+              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
+            >
+              Travaux demandé *
+            </label>
+            <input
+              type="text"
+              id="travauxDemande"
+              required
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
+              placeholder="Type de travaux"
+            />
+          </div>
+
+          <!-- Commentaire -->
+          <div>
+            <label
+              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
+            >
+              Commentaire
+            </label>
+            <textarea
+              id="commentaire"
+              rows="5"
+              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg resize-none"
+              placeholder="Détails supplémentaires..."
+            ></textarea>
+          </div>
+
+          <!-- Boutons -->
+          <div class="flex flex-wrap gap-4 justify-between pt-4">
+            <button
+              onclick="nouveauClient()"
+              class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Nouveau client
+            </button>
+
+            <div class="flex gap-4">
+              <button
+                onclick="annulerFormulaire()"
+                class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-50 transition-all"
+              >
+                Annuler
+              </button>
+              <button
+                onclick="enregistrerDemande()"
+                class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+                  ></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Enregistrer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historique (masqué par défaut) -->
+      <div id="historiqueContainer" class="hidden no-print">
+        <div class="mb-6 flex justify-between items-center">
+          <button
+            onclick="basculerVue()"
+            class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Retour au formulaire
+          </button>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200"
+        >
+          <div
+            class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-5"
+          >
+            <div class="flex justify-between items-center">
+              <h3 class="text-2xl font-bold text-white">
+                📋 Historique des demandes
+              </h3>
+              <span
+                id="compteur"
+                class="bg-white text-blue-600 px-4 py-2 rounded-full font-bold text-lg"
+              >
+                0
+              </span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <div id="listeVide" class="text-center py-16 text-gray-500">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="64"
+                height="64"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mx-auto mb-4 text-gray-300"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                ></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <p class="text-xl font-semibold">Aucune demande enregistrée</p>
+              <p class="text-sm mt-2">
+                Retournez au formulaire pour créer votre première demande
+              </p>
+            </div>
+
+            <table id="tableauHistorique" class="w-full hidden">
+              <thead
+                class="bg-gradient-to-r from-gray-50 to-gray-100 border-b-2 border-gray-200"
+              >
+                <tr>
+                  <th
+                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    N°
+                  </th>
+                  <th
+                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    Client
+                  </th>
+                  <th
+                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    Date
+                  </th>
+                  <th
+                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    Contact
+                  </th>
+                  <th
+                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    Travaux
+                  </th>
+                  <th
+                    class="px-6 py-4 text-center text-xs font-bold text-gray-700 uppercase tracking-wider"
+                  >
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="corpsTableau" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone d'impression (cachée à l'écran) -->
+      <div id="zoneImpression" class="print-only"></div>
+    </div>
+
+    <script>
+      let demandes = [];
+      let editingId = null;
+      let vueActuelle = "formulaire"; // 'formulaire' ou 'historique'
+
+      // Charger les demandes au démarrage
+      window.onload = function () {
+        const saved = localStorage.getItem("boussole_demandes");
+        if (saved) {
+          demandes = JSON.parse(saved);
+        }
+        document.getElementById("dateDemande").valueAsDate = new Date();
+        afficherHistorique();
+      };
+
+      function basculerVue() {
+        if (vueActuelle === "formulaire") {
+          // Passer à l'historique
+          document
+            .getElementById("formulaireContainer")
+            .classList.add("hidden");
+          document
+            .getElementById("historiqueContainer")
+            .classList.remove("hidden");
+          vueActuelle = "historique";
+          afficherHistorique();
+        } else {
+          // Retourner au formulaire
+          document
+            .getElementById("historiqueContainer")
+            .classList.add("hidden");
+          document
+            .getElementById("formulaireContainer")
+            .classList.remove("hidden");
+          vueActuelle = "formulaire";
+        }
+      }
+
+      function nouveauClient() {
+        if (editingId !== null) {
+          if (
+            confirm(
+              "⚠️ Vous êtes en train de modifier une demande. Voulez-vous créer un nouveau client ?\n\nLes modifications en cours seront perdues."
+            )
+          ) {
+            viderFormulaire();
+            editingId = null;
+            document.getElementById("titreFormulaire").textContent =
+              "Nouvelle demande";
+            afficherMessage(
+              "📝 Nouveau client",
+              "Formulaire réinitialisé pour un nouveau client."
+            );
+          }
+        } else {
+          viderFormulaire();
+          afficherMessage(
+            "📝 Nouveau client",
+            "Formulaire réinitialisé pour un nouveau client."
+          );
+        }
+        document.getElementById("client").focus();
+      }
+
+      function annulerFormulaire() {
+        if (
+          confirm(
+            "⚠️ Voulez-vous vraiment annuler ?\n\nLes données saisies seront perdues."
+          )
+        ) {
+          viderFormulaire();
+          editingId = null;
+          document.getElementById("titreFormulaire").textContent =
+            "Nouvelle demande";
+        }
+      }
+
+      function viderFormulaire() {
+        document.getElementById("client").value = "";
+        document.getElementById("dateDemande").valueAsDate = new Date();
+        document.getElementById("contact").value = "";
+        document.getElementById("travauxDemande").value = "";
+        document.getElementById("commentaire").value = "";
+      }
+
+      function enregistrerDemande() {
+        const client = document.getElementById("client").value.trim();
+        const dateDemande = document.getElementById("dateDemande").value;
+        const contact = document.getElementById("contact").value.trim();
+        const travauxDemande = document
+          .getElementById("travauxDemande")
+          .value.trim();
+        const commentaire = document.getElementById("commentaire").value.trim();
+
+        if (!client || !dateDemande || !contact || !travauxDemande) {
+          alert("⚠️ Veuillez remplir tous les champs obligatoires (*)");
+          return;
+        }
+
+        const demande = {
+          id: editingId || Date.now(),
+          client,
+          dateDemande,
+          contact,
+          travauxDemande,
+          commentaire,
+          dateCreation: editingId
+            ? demandes.find((d) => d.id === editingId).dateCreation
+            : new Date().toLocaleString("fr-FR"),
+        };
+
+        if (editingId) {
+          const index = demandes.findIndex((d) => d.id === editingId);
+          demandes[index] = demande;
+          afficherMessage(
+            "✓ Modification réussie !",
+            "La demande a été mise à jour avec succès."
+          );
+          editingId = null;
+          document.getElementById("titreFormulaire").textContent =
+            "Nouvelle demande";
+        } else {
+          demandes.push(demande);
+          afficherMessage(
+            "✓ Enregistrement réussi !",
+            "Votre demande a été enregistrée avec succès."
+          );
+        }
+
+        localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
+        viderFormulaire();
+        afficherHistorique();
+      }
+
+      function afficherMessage(titre, texte) {
+        const message = document.getElementById("messageSucces");
+        message.querySelector("p:first-of-type").textContent = titre;
+        document.getElementById("messageTexte").textContent = texte;
+        message.classList.remove("hidden");
+        message.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => message.classList.add("hidden"), 4000);
+      }
+
+      function afficherHistorique() {
+        const corpsTableau = document.getElementById("corpsTableau");
+        const tableauHistorique = document.getElementById("tableauHistorique");
+        const listeVide = document.getElementById("listeVide");
+        const compteur = document.getElementById("compteur");
+
+        compteur.textContent = demandes.length;
+
+        if (demandes.length === 0) {
+          tableauHistorique.classList.add("hidden");
+          listeVide.classList.remove("hidden");
+          return;
+        }
+
+        tableauHistorique.classList.remove("hidden");
+        listeVide.classList.add("hidden");
+
+        corpsTableau.innerHTML = "";
+
+        demandes.forEach((demande, index) => {
+          const tr = document.createElement("tr");
+          tr.className =
+            "hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 transition-all duration-200";
+          tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm">
+                            ${index + 1}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm font-bold text-gray-900">${
+                          demande.client
+                        }</div>
+                        <div class="text-xs text-gray-500">${
+                          demande.dateCreation
+                        }</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                        ${new Date(demande.dateDemande).toLocaleDateString(
+                          "fr-FR"
+                        )}
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${
+                      demande.contact
+                    }</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">
+                        <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">
+                            ${demande.travauxDemande}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center">
+                        <div class="flex justify-center gap-2">
+                            <button
+                                onclick="modifierDemande(${demande.id})"
+                                class="group relative p-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
+                                title="Modifier"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                            <button
+                                onclick="supprimerDemande(${demande.id})"
+                                class="group relative p-2 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
+                                title="Supprimer"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                                </svg>
+                            </button>
+                            <button
+                                onclick="imprimerDemande(${demande.id})"
+                                class="group relative p-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
+                                title="Imprimer"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+          corpsTableau.appendChild(tr);
+        });
+      }
+
+      function modifierDemande(id) {
+        const demande = demandes.find((d) => d.id === id);
+        if (!demande) return;
+
+        editingId = id;
+        document.getElementById("client").value = demande.client;
+        document.getElementById("dateDemande").value = demande.dateDemande;
+        document.getElementById("contact").value = demande.contact;
+        document.getElementById("travauxDemande").value =
+          demande.travauxDemande;
+        document.getElementById("commentaire").value = demande.commentaire;
+
+        document.getElementById("titreFormulaire").textContent =
+          "Modifier la demande";
+
+        // Basculer vers le formulaire
+        document.getElementById("historiqueContainer").classList.add("hidden");
+        document
+          .getElementById("formulaireContainer")
+          .classList.remove("hidden");
+        vueActuelle = "formulaire";
+
+        document
+          .getElementById("formulaireContainer")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function supprimerDemande(id) {
+        if (
+          !confirm(
+            "⚠️ Êtes-vous sûr de vouloir supprimer cette demande ?\n\nCette action est irréversible."
+          )
+        ) {
+          return;
+        }
+
+        demandes = demandes.filter((d) => d.id !== id);
+        localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
+        afficherHistorique();
+        afficherMessage(
+          "🗑️ Suppression réussie !",
+          "La demande a été supprimée avec succès."
+        );
+      }
+
+      function imprimerDemande(id) {
+        const demande = demandes.find((d) => d.id === id);
+        if (!demande) return;
+
+        const zoneImpression = document.getElementById("zoneImpression");
+        zoneImpression.innerHTML = `
+                <div style="padding: 40px; font-family: Arial, sans-serif;">
+                    <div style="text-align: center; margin-bottom: 40px; border-bottom: 3px solid #1e40af; padding-bottom: 20px;">
+                        <h1 style="color: #1e40af; font-size: 36px; margin: 0;">BOUSSOLE COMMUNICATION</h1>
+                        <h2 style="color: #4b5563; font-size: 24px; margin: 10px 0 0 0;">DEMANDE DE TRAVAUX</h2>
+                    </div>
+                    
+                    <div style="margin: 30px 0;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="border-bottom: 1px solid #d1d5db;">
+                                <td style="padding: 15px; font-weight: bold; color: #374151; width: 200px;">Client:</td>
+                                <td style="padding: 15px; color: #111827;">${
+                                  demande.client
+                                }</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #d1d5db;">
+                                <td style="padding: 15px; font-weight: bold; color: #374151;">Date de demande:</td>
+                                <td style="padding: 15px; color: #111827;">${new Date(
+                                  demande.dateDemande
+                                ).toLocaleDateString("fr-FR")}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #d1d5db;">
+                                <td style="padding: 15px; font-weight: bold; color: #374151;">Contact:</td>
+                                <td style="padding: 15px; color: #111827;">${
+                                  demande.contact
+                                }</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #d1d5db;">
+                                <td style="padding: 15px; font-weight: bold; color: #374151;">Travaux demandé:</td>
+                                <td style="padding: 15px; color: #111827;">${
+                                  demande.travauxDemande
+                                }</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #d1d5db;">
+                                <td style="padding: 15px; font-weight: bold; color: #374151; vertical-align: top;">Commentaire:</td>
+                                <td style="padding: 15px; color: #111827;">${
+                                  demande.commentaire || "Aucun commentaire"
+                                }</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px; font-weight: bold; color: #374151;">Date d'enregistrement:</td>
+                                <td style="padding: 15px; color: #111827;">${
+                                  demande.dateCreation
+                                }</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 60px; padding-top: 20px; border-top: 1px solid #d1d5db; text-align: center; color: #6b7280; font-size: 12px;">
+                        <p>Document généré le ${new Date().toLocaleString(
+                          "fr-FR"
+                        )}</p>
+                    </div>
+                </div>
+            `;
+
+        window.print();
+      }
+    </script>
+  </body>
+</html>
