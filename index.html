@@ -1,587 +1,2089 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BOUSSOLE COMMUNICATION - Demande de travaux</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>BOUSSOLE COMMUNICATION - Gestion des demandes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-      @media print {
-        .no-print {
-          display: none !important;
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                padding: 20px;
+            }
+            .print-only {
+                display: block !important;
+            }
         }
-        body {
-          background: white !important;
-          padding: 20px;
-        }
+
         .print-only {
-          display: block !important;
+            display: none;
         }
-      }
 
-      .print-only {
-        display: none;
-      }
-
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateY(-20px);
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
 
-      .animate-slide-in {
-        animation: slideIn 0.5s ease-out;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
         }
-        to {
-          opacity: 1;
-        }
-      }
 
-      .animate-fade-in {
-        animation: fadeIn 0.3s ease-out;
-      }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* COULEURS EXACTES DU LOGO */
+        .color-1 { color: #1e3a8a; } /* Bleu foncé pour "Boussole" */
+        .color-2 { color: #d4af37; } /* Or pour "Communication" */
+        .color-3 { color: #c53030; } /* Rouge bordeaux pour l'accent */
+        
+        .bg-color-1 { background-color: #1e3a8a; }
+        .bg-color-2 { background-color: #d4af37; }
+        .bg-color-3 { background-color: #c53030; }
+        
+        .border-color-1 { border-color: #1e3a8a; }
+        .border-color-2 { border-color: #d4af37; }
+        .border-color-3 { border-color: #c53030; }
+        
+        /* Dégradés harmonieux avec les 3 couleurs */
+        .triple-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #d4af37 50%, #c53030 100%);
+        }
+        
+        .blue-gold-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #d4af37 100%);
+        }
+        
+        .gold-red-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #c53030 100%);
+        }
+        
+        .blue-red-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #c53030 100%);
+        }
+        
+        .bg-app {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .logo-text {
+            font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .shadow-brand {
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.15), 0 5px 10px -5px rgba(212, 175, 55, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(30, 58, 138, 0.2), 0 5px 15px -5px rgba(212, 175, 55, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2d4fa0 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2d4fa0 0%, #1e3a8a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(30, 58, 138, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #d4af37 0%, #e6c34d 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e6c34d 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, #c53030 0%, #dc2626 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #c53030 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(197, 48, 48, 0.4);
+        }
+        
+        .input-focus:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #d4af37 50%, #c53030 100%);
+            color: white;
+        }
+        
+        /* Styles pour le menu latéral */
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1e3a8a 0%, #2d4fa0 100%);
+            transition: all 0.3s ease;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .sidebar-collapsed {
+            width: 80px;
+        }
+        
+        .sidebar-item {
+            padding: 16px 20px;
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            padding-left: 25px;
+        }
+        
+        .sidebar-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 4px solid #d4af37;
+        }
+        
+        .sidebar-item-text {
+            transition: opacity 0.3s ease;
+        }
+        
+        .sidebar-collapsed .sidebar-item-text {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            transition: all 0.3s ease;
+            width: calc(100% - 280px);
+        }
+        
+        .main-content-expanded {
+            margin-left: 80px;
+            width: calc(100% - 80px);
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 95%;
+            max-height: 95%;
+            overflow: auto;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2d4fa0 100%);
+            color: white;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .modal-body {
+            padding: 24px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Styles pour le contenu des sections */
+        .section-content {
+            display: none;
+        }
+        
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Styles pour les graphiques */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+        
+        .stats-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 70px;
+                overflow-x: auto;
+                display: flex;
+            }
+            
+            .sidebar-item {
+                min-width: 120px;
+                border-bottom: none;
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+                flex-direction: column;
+                padding: 12px;
+                text-align: center;
+                gap: 6px;
+            }
+            
+            .sidebar-item:hover {
+                padding-left: 12px;
+            }
+            
+            .sidebar-item.active {
+                border-left: none;
+                border-bottom: 4px solid #d4af37;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 70px;
+            }
+            
+            .sidebar-collapsed {
+                width: 100%;
+            }
+            
+            .main-content-expanded {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
     </style>
-  </head>
-  <body
-    class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen p-6"
-  >
-    <div class="max-w-7xl mx-auto">
-      <!-- En-tête -->
-
-      <div class="text-center mb-8 animate-slide-in no-print">
-        <img
-          src="logo-boussolle.png"
-          alt="Logo Boussole Communication"
-          class="h-16 mx-auto mb-4"
-        />
-        <h1
-          class="text-6xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3"
-        >
-          BOUSSOLE COMMUNICATION
-        </h1>
-      </div>
-      <h2 class="text-3xl font-semibold text-gray-700">DEMANDE DE TRAVAUX</h2>
-
-      <!-- Message de succès -->
-      <div
-        id="messageSucces"
-        class="hidden bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow-2xl p-6 mb-6 animate-slide-in no-print"
-      >
-        <div class="flex items-center gap-3">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-          <div>
-            <p class="text-2xl font-bold">✓ Succès !</p>
-            <p class="text-lg opacity-90" id="messageTexte">
-              Votre demande a été enregistrée avec succès.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Formulaire (visible par défaut) -->
-      <div
-        id="formulaireContainer"
-        class="bg-white rounded-2xl shadow-2xl p-8 mb-8 border border-gray-200 animate-fade-in no-print"
-      >
-        <div class="flex justify-between items-center mb-6">
-          <h3 class="text-2xl font-bold text-gray-800" id="titreFormulaire">
-            Nouvelle demande
-          </h3>
-          <button
-            onclick="basculerVue()"
-            class="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-            Voir l'historique
-          </button>
-        </div>
-
-        <div class="space-y-6">
-          <!-- Client -->
-          <div>
-            <label
-              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
-            >
-              Client *
-            </label>
-            <input
-              type="text"
-              id="client"
-              required
-              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
-              placeholder="Nom du client"
-            />
-          </div>
-
-          <!-- Date de demande -->
-          <div>
-            <label
-              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
-            >
-              Date de demande *
-            </label>
-            <input
-              type="date"
-              id="dateDemande"
-              required
-              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
-            />
-          </div>
-
-          <!-- Contact -->
-          <div>
-            <label
-              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
-            >
-              Contact *
-            </label>
-            <input
-              type="text"
-              id="contact"
-              required
-              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
-              placeholder="Téléphone ou Email"
-            />
-          </div>
-
-          <!-- Travaux demandé -->
-          <div>
-            <label
-              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
-            >
-              Travaux demandé *
-            </label>
-            <input
-              type="text"
-              id="travauxDemande"
-              required
-              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg"
-              placeholder="Type de travaux"
-            />
-          </div>
-
-          <!-- Commentaire -->
-          <div>
-            <label
-              class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide"
-            >
-              Commentaire
-            </label>
-            <textarea
-              id="commentaire"
-              rows="5"
-              class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-lg resize-none"
-              placeholder="Détails supplémentaires..."
-            ></textarea>
-          </div>
-
-          <!-- Boutons -->
-          <div class="flex flex-wrap gap-4 justify-between pt-4">
-            <button
-              onclick="nouveauClient()"
-              class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              Nouveau client
-            </button>
-
-            <div class="flex gap-4">
-              <button
-                onclick="annulerFormulaire()"
-                class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-50 transition-all"
-              >
-                Annuler
-              </button>
-              <button
-                onclick="enregistrerDemande()"
-                class="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+</head>
+<body class="bg-app min-h-screen">
+    <!-- Page de connexion (visible par défaut) -->
+    <div id="connexionContainer" class="flex items-center justify-center min-h-screen">
+        <div class="card p-8 w-full max-w-md animate-slide-in shadow-brand">
+            <div class="text-center mb-8">
+                <!-- Logo avec les 3 couleurs -->
+                <div class="mb-6">
+                    <h1 class="text-5xl font-black logo-text color-1 mb-1">BOUSSOLE</h1>
+                    <h2 class="text-3xl font-bold color-2">COMMUNICATION</h2>
+                    <div class="h-1 w-24 mx-auto mt-2 triple-gradient rounded-full"></div>
+                </div>
+                <p class="text-gray-600 mt-4">Connectez-vous à votre espace</p>
+            </div>
+            
+            <div id="messageErreur" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+                <p id="messageErreurTexte"></p>
+            </div>
+            
+            <form id="formConnexion" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold color-1 mb-2">
+                        Nom d'utilisateur
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus transition-all"
+                        placeholder="Votre nom d'utilisateur"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold color-1 mb-2">
+                        Mot de passe
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus transition-all"
+                        placeholder="Votre mot de passe"
+                    />
+                </div>
+                
+                <button
+                    type="submit"
+                    class="w-full btn-primary px-6 py-3 rounded-lg font-bold transition-all duration-200"
                 >
-                  <path
-                    d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
-                  ></path>
-                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                  <polyline points="7 3 7 8 15 8"></polyline>
-                </svg>
-                Enregistrer
-              </button>
+                    Se connecter
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Première connexion ?</p>
+                <button
+                    onclick="basculerInscription()"
+                    class="mt-2 color-2 font-bold hover:underline transition-all"
+                >
+                    Créer un compte administrateur
+                </button>
             </div>
-          </div>
         </div>
-      </div>
+    </div>
 
-      <!-- Historique (masqué par défaut) -->
-      <div id="historiqueContainer" class="hidden no-print">
-        <div class="mb-6 flex justify-between items-center">
-          <button
-            onclick="basculerVue()"
-            class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            Retour au formulaire
-          </button>
-        </div>
-
-        <div
-          class="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200"
-        >
-          <div
-            class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-5"
-          >
-            <div class="flex justify-between items-center">
-              <h3 class="text-2xl font-bold text-white">
-                📋 Historique des demandes
-              </h3>
-              <span
-                id="compteur"
-                class="bg-white text-blue-600 px-4 py-2 rounded-full font-bold text-lg"
-              >
-                0
-              </span>
+    <!-- Page d'inscription (masquée par défaut) -->
+    <div id="inscriptionContainer" class="hidden flex items-center justify-center min-h-screen">
+        <div class="card p-8 w-full max-w-md animate-slide-in shadow-brand">
+            <div class="text-center mb-8">
+                <!-- Logo avec les 3 couleurs -->
+                <div class="mb-6">
+                    <h1 class="text-5xl font-black logo-text color-1 mb-1">BOUSSOLE</h1>
+                    <h2 class="text-3xl font-bold color-2">COMMUNICATION</h2>
+                    <div class="h-1 w-24 mx-auto mt-2 triple-gradient rounded-full"></div>
+                </div>
+                <p class="text-gray-600 mt-4">Créer un compte administrateur</p>
             </div>
-          </div>
+            
+            <div id="messageInscription" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+                <p id="messageInscriptionTexte"></p>
+            </div>
+            
+            <form id="formInscription" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold color-1 mb-2">
+                        Nom d'utilisateur
+                    </label>
+                    <input
+                        type="text"
+                        id="newUsername"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus transition-all"
+                        placeholder="Choisissez un nom d'utilisateur"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold color-1 mb-2">
+                        Mot de passe
+                    </label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus transition-all"
+                        placeholder="Créez un mot de passe sécurisé"
+                    />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-bold color-1 mb-2">
+                        Confirmer le mot de passe
+                    </label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        required
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus transition-all"
+                        placeholder="Confirmez votre mot de passe"
+                    />
+                </div>
+                
+                <button
+                    type="submit"
+                    class="w-full btn-primary px-6 py-3 rounded-lg font-bold transition-all duration-200"
+                >
+                    Créer le compte
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <button
+                    onclick="basculerConnexion()"
+                    class="color-2 font-bold hover:underline transition-all"
+                >
+                    ← Retour à la connexion
+                </button>
+            </div>
+        </div>
+    </div>
 
-          <div class="overflow-x-auto">
-            <div id="listeVide" class="text-center py-16 text-gray-500">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="64"
-                height="64"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="mx-auto mb-4 text-gray-300"
-              >
-                <path
-                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                ></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              <p class="text-xl font-semibold">Aucune demande enregistrée</p>
-              <p class="text-sm mt-2">
-                Retournez au formulaire pour créer votre première demande
-              </p>
+    <!-- Application principale (masquée par défaut) -->
+    <div id="appContainer" class="hidden">
+        <!-- Menu latéral -->
+        <div id="sidebar" class="sidebar fixed top-0 left-0">
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+                            <span class="text-color-1 font-bold text-lg">BC</span>
+                        </div>
+                        <div class="sidebar-item-text">
+                            <h2 class="text-white font-bold text-lg">Boussole</h2>
+                            <p class="text-white/70 text-xs">Communication</p>
+                        </div>
+                    </div>
+                    <button id="toggleSidebar" class="text-white/70 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="py-4">
+                <div class="sidebar-item active" onclick="changerSection('dashboard')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span class="sidebar-item-text">Tableau de bord</span>
+                </div>
+                
+                <div class="sidebar-item" onclick="changerSection('demandes')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span class="sidebar-item-text">Demandes</span>
+                </div>
+                
+                <div class="sidebar-item" onclick="ouvrirModal('clients')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="sidebar-item-text">Clients</span>
+                </div>
+                
+                <div class="sidebar-item" onclick="ouvrirModal('statistiques')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span class="sidebar-item-text">Statistiques</span>
+                </div>
+                
+                <div class="sidebar-item" onclick="ouvrirModal('parametres')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="sidebar-item-text">Paramètres</span>
+                </div>
+            </div>
+            
+            <div class="mt-auto p-4 border-t border-white/10">
+                <div class="sidebar-item" onclick="deconnexion()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span class="sidebar-item-text">Déconnexion</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div id="mainContent" class="main-content p-4 md:p-6">
+            <!-- Section Tableau de bord -->
+            <div id="sectionDashboard" class="section-content active">
+                <!-- En-tête avec les 3 couleurs -->
+                <div class="text-center mb-8 animate-slide-in no-print">
+                    <div class="mb-6">
+                        <h1 class="text-5xl md:text-6xl font-black logo-text color-1 mb-2">BOUSSOLE</h1>
+                        <h2 class="text-3xl md:text-4xl font-bold color-2 mb-4">COMMUNICATION</h2>
+                        <div class="h-2 w-32 mx-auto triple-gradient rounded-full mb-4"></div>
+                        <h3 class="text-xl md:text-2xl font-semibold text-gray-700">TABLEAU DE BORD</h3>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-center mt-6 gap-4">
+                        <div class="text-center md:text-left">
+                            <p class="text-gray-600">Connecté en tant que: <span id="userDisplay" class="font-bold color-1"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tableau de bord vide -->
+                <div class="text-center py-16">
+                    <div class="max-w-md mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-6 text-gray-300">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <h3 class="text-2xl font-bold color-1 mb-4">Tableau de bord</h3>
+                        <p class="text-gray-600 mb-6">
+                            Bienvenue dans votre espace de gestion. Sélectionnez une section dans le menu de gauche pour commencer.
+                        </p>
+                        <div class="flex justify-center gap-4">
+                            <button onclick="changerSection('demandes')" class="btn-primary px-6 py-3 rounded-lg font-bold">
+                                Voir les demandes
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <table id="tableauHistorique" class="w-full hidden">
-              <thead
-                class="bg-gradient-to-r from-gray-50 to-gray-100 border-b-2 border-gray-200"
-              >
-                <tr>
-                  <th
-                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    N°
-                  </th>
-                  <th
-                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    Client
-                  </th>
-                  <th
-                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    Date
-                  </th>
-                  <th
-                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    Contact
-                  </th>
-                  <th
-                    class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    Travaux
-                  </th>
-                  <th
-                    class="px-6 py-4 text-center text-xs font-bold text-gray-700 uppercase tracking-wider"
-                  >
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="corpsTableau" class="divide-y divide-gray-200"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+            <!-- Section Demandes -->
+            <div id="sectionDemandes" class="section-content">
+                <!-- En-tête avec les 3 couleurs -->
+                <div class="text-center mb-8 animate-slide-in no-print">
+                    <div class="mb-6">
+                        <h1 class="text-5xl md:text-6xl font-black logo-text color-1 mb-2">BOUSSOLE</h1>
+                        <h2 class="text-3xl md:text-4xl font-bold color-2 mb-4">COMMUNICATION</h2>
+                        <div class="h-2 w-32 mx-auto triple-gradient rounded-full mb-4"></div>
+                        <h3 class="text-xl md:text-2xl font-semibold text-gray-700">GESTION DES DEMANDES</h3>
+                    </div>
+                </div>
 
-      <!-- Zone d'impression (cachée à l'écran) -->
-      <div id="zoneImpression" class="print-only"></div>
+                <!-- Message de succès -->
+                <div
+                    id="messageSucces"
+                    class="hidden bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl shadow-lg p-6 mb-6 animate-slide-in no-print"
+                >
+                    <div class="flex items-center gap-3">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="32"
+                            height="32"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <div>
+                            <p class="text-2xl font-bold">✓ Succès !</p>
+                            <p class="text-lg opacity-90" id="messageTexte">
+                                Votre demande a été enregistrée avec succès.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historique (visible par défaut) -->
+                <div id="historiqueContainer" class="no-print">
+                    <div class="mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <h3 class="text-2xl font-bold color-1">Historique des demandes</h3>
+                        <button
+                            onclick="basculerVue()"
+                            class="btn-primary flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-all duration-200"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Nouvelle demande
+                        </button>
+                    </div>
+
+                    <div class="card overflow-hidden shadow-brand hover-lift">
+                        <div class="header-gradient px-6 py-5">
+                            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                                <h3 class="text-2xl font-bold text-white">
+                                    📋 Historique des demandes
+                                </h3>
+                                <span
+                                    id="compteur"
+                                    class="bg-white text-color-1 px-4 py-2 rounded-full font-bold text-lg"
+                                >
+                                    0
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <div id="listeVide" class="text-center py-16 text-gray-500">
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="64"
+                                    height="64"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="mx-auto mb-4 text-gray-300"
+                                >
+                                    <path
+                                        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                                    ></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <p class="text-xl font-semibold">Aucune demande enregistrée</p>
+                                <p class="text-sm mt-2">
+                                    Créez votre première demande en cliquant sur "Nouvelle demande"
+                                </p>
+                            </div>
+
+                            <table id="tableauHistorique" class="w-full hidden">
+                                <thead
+                                    class="bg-gradient-to-r from-blue-50 to-indigo-50 border-b-2 border-color-1"
+                                >
+                                    <tr>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            N°
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            Client
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            Date
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            Contact
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-left text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            Travaux
+                                        </th>
+                                        <th
+                                            class="px-6 py-4 text-center text-xs font-bold color-1 uppercase tracking-wider"
+                                        >
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpsTableau" class="divide-y divide-gray-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire (masqué par défaut) -->
+                <div
+                    id="formulaireContainer"
+                    class="hidden card p-8 mb-8 animate-fade-in no-print shadow-brand"
+                >
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                        <h3 class="text-2xl font-bold color-1" id="titreFormulaire">
+                            Nouvelle demande
+                        </h3>
+                        <button
+                            onclick="basculerVue()"
+                            class="btn-primary flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all duration-200"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                            Voir l'historique
+                        </button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Client -->
+                        <div>
+                            <label
+                                class="block text-sm font-bold color-1 mb-2 uppercase tracking-wide"
+                            >
+                                Client *
+                            </label>
+                            <div class="flex gap-2">
+                                <select
+                                    id="clientSelect"
+                                    class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                >
+                                    <option value="">Sélectionnez un client</option>
+                                </select>
+                                <button
+                                    type="button"
+                                    onclick="ouvrirModalNouveauClient()"
+                                    class="btn-secondary flex items-center gap-2 px-4 py-3 rounded-lg font-bold transition-all duration-200 whitespace-nowrap"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Nouveau
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Date de demande -->
+                        <div>
+                            <label
+                                class="block text-sm font-bold color-1 mb-2 uppercase tracking-wide"
+                            >
+                                Date de demande *
+                            </label>
+                            <input
+                                type="date"
+                                id="dateDemande"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                            />
+                        </div>
+
+                        <!-- Contact -->
+                        <div>
+                            <label
+                                class="block text-sm font-bold color-1 mb-2 uppercase tracking-wide"
+                            >
+                                Contact *
+                            </label>
+                            <input
+                                type="text"
+                                id="contact"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                placeholder="Téléphone ou Email"
+                            />
+                        </div>
+
+                        <!-- Travaux demandé -->
+                        <div>
+                            <label
+                                class="block text-sm font-bold color-1 mb-2 uppercase tracking-wide"
+                            >
+                                Travaux demandé *
+                            </label>
+                            <input
+                                type="text"
+                                id="travauxDemande"
+                                required
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                placeholder="Type de travaux"
+                            />
+                        </div>
+
+                        <!-- Commentaire -->
+                        <div>
+                            <label
+                                class="block text-sm font-bold color-1 mb-2 uppercase tracking-wide"
+                            >
+                                Commentaire
+                            </label>
+                            <textarea
+                                id="commentaire"
+                                rows="5"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg resize-none"
+                                placeholder="Détails supplémentaires..."
+                            ></textarea>
+                        </div>
+
+                        <!-- Boutons -->
+                        <div class="flex flex-wrap gap-4 justify-between pt-4">
+                            <div class="flex gap-4">
+                                <button
+                                    onclick="annulerFormulaire()"
+                                    class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-50 transition-all"
+                                >
+                                    Annuler
+                                </button>
+                                <button
+                                    onclick="enregistrerDemande()"
+                                    class="btn-primary flex items-center gap-2 px-8 py-3 rounded-lg font-bold transition-all duration-200"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path
+                                            d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+                                        ></path>
+                                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                        <polyline points="7 3 7 8 15 8"></polyline>
+                                    </svg>
+                                    Enregistrer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zone d'impression (cachée à l'écran) -->
+                <div id="zoneImpression" class="print-only"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nouveau Client -->
+    <div id="modalNouveauClient" class="modal-overlay">
+        <div class="modal w-full max-w-2xl">
+            <div class="modal-header">
+                <h3 class="text-xl font-bold">Nouveau Client</h3>
+                <button class="close-modal" onclick="fermerModal('nouveauClient')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="card p-6">
+                    <div id="messageNouveauClient" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+                        <p id="messageNouveauClientTexte"></p>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Nom du client *</label>
+                            <input
+                                type="text"
+                                id="nouveauClientNom"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                placeholder="Nom complet ou raison sociale"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Email</label>
+                            <input
+                                type="email"
+                                id="nouveauClientEmail"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                placeholder="email@exemple.com"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Téléphone</label>
+                            <input
+                                type="tel"
+                                id="nouveauClientTelephone"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg"
+                                placeholder="+225 01 23 45 67 89"
+                            />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Adresse</label>
+                            <textarea
+                                id="nouveauClientAdresse"
+                                rows="3"
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg input-focus text-lg resize-none"
+                                placeholder="Adresse complète"
+                            ></textarea>
+                        </div>
+                        <div class="pt-4 flex justify-end gap-4">
+                            <button
+                                onclick="fermerModal('nouveauClient')"
+                                class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-50 transition-all"
+                            >
+                                Annuler
+                            </button>
+                            <button
+                                onclick="creerNouveauClient()"
+                                class="btn-primary px-6 py-3 rounded-lg font-bold transition-all duration-200"
+                            >
+                                Créer le client
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals pour les autres onglets -->
+    <div id="modalClients" class="modal-overlay">
+        <div class="modal w-full max-w-4xl">
+            <div class="modal-header">
+                <h3 class="text-xl font-bold">Gestion des clients</h3>
+                <button class="close-modal" onclick="fermerModal('clients')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-lg font-bold color-1">Liste des clients</h4>
+                        <button
+                            onclick="ouvrirModalNouveauClient()"
+                            class="btn-secondary flex items-center gap-2 px-4 py-2 rounded-lg font-bold transition-all duration-200"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Nouveau client
+                        </button>
+                    </div>
+                    <div id="listeClients" class="space-y-4">
+                        <p class="text-gray-500 text-center py-8">Aucun client enregistré</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalStatistiques" class="modal-overlay">
+        <div class="modal w-full max-w-6xl">
+            <div class="modal-header">
+                <h3 class="text-xl font-bold">Statistiques et Analyses</h3>
+                <button class="close-modal" onclick="fermerModal('statistiques')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="space-y-8">
+                    <!-- Cartes de statistiques -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="stats-card card p-6 text-center bg-gradient-to-br from-blue-50 to-indigo-100">
+                            <div class="text-3xl font-bold color-1 mb-2" id="statsTotal">0</div>
+                            <p class="text-gray-600 font-semibold">Total Demandes</p>
+                        </div>
+                        <div class="stats-card card p-6 text-center bg-gradient-to-br from-amber-50 to-yellow-100">
+                            <div class="text-3xl font-bold color-2 mb-2" id="statsMois">0</div>
+                            <p class="text-gray-600 font-semibold">Ce Mois</p>
+                        </div>
+                        <div class="stats-card card p-6 text-center bg-gradient-to-br from-red-50 to-pink-100">
+                            <div class="text-3xl font-bold color-3 mb-2" id="statsClients">0</div>
+                            <p class="text-gray-600 font-semibold">Clients Uniques</p>
+                        </div>
+                        <div class="stats-card card p-6 text-center bg-gradient-to-br from-green-50 to-emerald-100">
+                            <div class="text-3xl font-bold text-green-600 mb-2" id="statsMoyenne">0</div>
+                            <p class="text-gray-600 font-semibold">Moyenne/Mois</p>
+                        </div>
+                    </div>
+
+                    <!-- Graphiques -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Graphique en barres - Évolution mensuelle -->
+                        <div class="card p-6">
+                            <h4 class="text-lg font-bold color-1 mb-4">Évolution Mensuelle des Demandes</h4>
+                            <div class="chart-container">
+                                <canvas id="chartMensuel"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Graphique en donut - Répartition par type de travaux -->
+                        <div class="card p-6">
+                            <h4 class="text-lg font-bold color-1 mb-4">Répartition par Type de Travaux</h4>
+                            <div class="chart-container">
+                                <canvas id="chartTravaux"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Graphique en ligne - Tendances -->
+                        <div class="card p-6 lg:col-span-2">
+                            <h4 class="text-lg font-bold color-1 mb-4">Tendances des 6 Derniers Mois</h4>
+                            <div class="chart-container">
+                                <canvas id="chartTendances"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top clients -->
+                    <div class="card p-6">
+                        <h4 class="text-lg font-bold color-1 mb-4">Top 5 des Clients</h4>
+                        <div id="topClients" class="space-y-3">
+                            <p class="text-gray-500 text-center py-4">Aucune donnée disponible</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalParametres" class="modal-overlay">
+        <div class="modal w-full max-w-4xl">
+            <div class="modal-header">
+                <h3 class="text-xl font-bold">Paramètres</h3>
+                <button class="close-modal" onclick="fermerModal('parametres')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="card p-6">
+                    <h4 class="text-lg font-bold color-1 mb-4">Paramètres de l'application</h4>
+                    <div id="messageParametres" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-4">
+                        <p id="messageParametresTexte"></p>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Nom de l'entreprise</label>
+                            <input type="text" id="nomEntreprise" class="w-full px-4 py-2 border rounded-lg input-focus" value="BOUSSOLE COMMUNICATION">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Adresse email</label>
+                            <input type="email" id="emailContact" class="w-full px-4 py-2 border rounded-lg input-focus" value="contact@boussole-communication.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Téléphone</label>
+                            <input type="tel" id="telephoneContact" class="w-full px-4 py-2 border rounded-lg input-focus" value="+225 0757634240">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Adresse</label>
+                            <input type="text" id="adresseEntreprise" class="w-full px-4 py-2 border rounded-lg input-focus" placeholder="Adresse de l'entreprise">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold color-1 mb-2">Site web</label>
+                            <input type="text" id="siteWeb" class="w-full px-4 py-2 border rounded-lg input-focus" placeholder="www.boussole-communication.com">
+                        </div>
+                        <div class="pt-4">
+                            <button onclick="enregistrerParametres()" class="btn-primary px-6 py-3 rounded-lg font-bold transition-all duration-200">
+                                Enregistrer les modifications
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
-      let demandes = [];
-      let editingId = null;
-      let vueActuelle = "formulaire"; // 'formulaire' ou 'historique'
+        // Variables globales
+        let demandes = [];
+        let clients = [];
+        let editingId = null;
+        let vueActuelle = "historique"; // 'formulaire' ou 'historique'
+        let utilisateurConnecte = null;
+        let sidebarCollapsed = false;
+        let sectionActuelle = "dashboard"; // Section active par défaut
+        let chartInstances = {};
+        let parametres = {};
 
-      // Charger les demandes au démarrage
-      window.onload = function () {
-        const saved = localStorage.getItem("boussole_demandes");
-        if (saved) {
-          demandes = JSON.parse(saved);
-        }
-        document.getElementById("dateDemande").valueAsDate = new Date();
-        afficherHistorique();
-      };
-
-      function basculerVue() {
-        if (vueActuelle === "formulaire") {
-          // Passer à l'historique
-          document
-            .getElementById("formulaireContainer")
-            .classList.add("hidden");
-          document
-            .getElementById("historiqueContainer")
-            .classList.remove("hidden");
-          vueActuelle = "historique";
-          afficherHistorique();
-        } else {
-          // Retourner au formulaire
-          document
-            .getElementById("historiqueContainer")
-            .classList.add("hidden");
-          document
-            .getElementById("formulaireContainer")
-            .classList.remove("hidden");
-          vueActuelle = "formulaire";
-        }
-      }
-
-      function nouveauClient() {
-        if (editingId !== null) {
-          if (
-            confirm(
-              "⚠️ Vous êtes en train de modifier une demande. Voulez-vous créer un nouveau client ?\n\nLes modifications en cours seront perdues."
-            )
-          ) {
-            viderFormulaire();
-            editingId = null;
-            document.getElementById("titreFormulaire").textContent =
-              "Nouvelle demande";
-            afficherMessage(
-              "📝 Nouveau client",
-              "Formulaire réinitialisé pour un nouveau client."
-            );
-          }
-        } else {
-          viderFormulaire();
-          afficherMessage(
-            "📝 Nouveau client",
-            "Formulaire réinitialisé pour un nouveau client."
-          );
-        }
-        document.getElementById("client").focus();
-      }
-
-      function annulerFormulaire() {
-        if (
-          confirm(
-            "⚠️ Voulez-vous vraiment annuler ?\n\nLes données saisies seront perdues."
-          )
-        ) {
-          viderFormulaire();
-          editingId = null;
-          document.getElementById("titreFormulaire").textContent =
-            "Nouvelle demande";
-        }
-      }
-
-      function viderFormulaire() {
-        document.getElementById("client").value = "";
-        document.getElementById("dateDemande").valueAsDate = new Date();
-        document.getElementById("contact").value = "";
-        document.getElementById("travauxDemande").value = "";
-        document.getElementById("commentaire").value = "";
-      }
-
-      function enregistrerDemande() {
-        const client = document.getElementById("client").value.trim();
-        const dateDemande = document.getElementById("dateDemande").value;
-        const contact = document.getElementById("contact").value.trim();
-        const travauxDemande = document
-          .getElementById("travauxDemande")
-          .value.trim();
-        const commentaire = document.getElementById("commentaire").value.trim();
-
-        if (!client || !dateDemande || !contact || !travauxDemande) {
-          alert("⚠️ Veuillez remplir tous les champs obligatoires (*)");
-          return;
-        }
-
-        const demande = {
-          id: editingId || Date.now(),
-          client,
-          dateDemande,
-          contact,
-          travauxDemande,
-          commentaire,
-          dateCreation: editingId
-            ? demandes.find((d) => d.id === editingId).dateCreation
-            : new Date().toLocaleString("fr-FR"),
+        // Charger les données au démarrage
+        window.onload = function () {
+            verifierConnexion();
+            document.getElementById("dateDemande").valueAsDate = new Date();
+            
+            // Initialiser le menu latéral
+            document.getElementById('toggleSidebar').addEventListener('click', toggleSidebar);
+            
+            // Charger les paramètres
+            chargerParametres();
+            
+            // Charger les clients
+            chargerClients();
         };
 
-        if (editingId) {
-          const index = demandes.findIndex((d) => d.id === editingId);
-          demandes[index] = demande;
-          afficherMessage(
-            "✓ Modification réussie !",
-            "La demande a été mise à jour avec succès."
-          );
-          editingId = null;
-          document.getElementById("titreFormulaire").textContent =
-            "Nouvelle demande";
-        } else {
-          demandes.push(demande);
-          afficherMessage(
-            "✓ Enregistrement réussi !",
-            "Votre demande a été enregistrée avec succès."
-          );
+        // Fonctions pour la gestion des clients
+        function chargerClients() {
+            const clientsSauvegardes = localStorage.getItem("boussole_clients");
+            if (clientsSauvegardes) {
+                clients = JSON.parse(clientsSauvegardes);
+            }
+            mettreAJourSelectClients();
         }
 
-        localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
-        viderFormulaire();
-        afficherHistorique();
-      }
-
-      function afficherMessage(titre, texte) {
-        const message = document.getElementById("messageSucces");
-        message.querySelector("p:first-of-type").textContent = titre;
-        document.getElementById("messageTexte").textContent = texte;
-        message.classList.remove("hidden");
-        message.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => message.classList.add("hidden"), 4000);
-      }
-
-      function afficherHistorique() {
-        const corpsTableau = document.getElementById("corpsTableau");
-        const tableauHistorique = document.getElementById("tableauHistorique");
-        const listeVide = document.getElementById("listeVide");
-        const compteur = document.getElementById("compteur");
-
-        compteur.textContent = demandes.length;
-
-        if (demandes.length === 0) {
-          tableauHistorique.classList.add("hidden");
-          listeVide.classList.remove("hidden");
-          return;
+        function sauvegarderClients() {
+            localStorage.setItem("boussole_clients", JSON.stringify(clients));
         }
 
-        tableauHistorique.classList.remove("hidden");
-        listeVide.classList.add("hidden");
+        function mettreAJourSelectClients() {
+            const select = document.getElementById("clientSelect");
+            select.innerHTML = '<option value="">Sélectionnez un client</option>';
+            
+            clients.forEach(client => {
+                const option = document.createElement("option");
+                option.value = client.id;
+                option.textContent = client.nom;
+                option.setAttribute('data-telephone', client.telephone || '');
+                option.setAttribute('data-email', client.email || '');
+                select.appendChild(option);
+            });
+        }
 
-        corpsTableau.innerHTML = "";
+        function ouvrirModalNouveauClient() {
+            // Réinitialiser le formulaire
+            document.getElementById("nouveauClientNom").value = "";
+            document.getElementById("nouveauClientEmail").value = "";
+            document.getElementById("nouveauClientTelephone").value = "";
+            document.getElementById("nouveauClientAdresse").value = "";
+            document.getElementById("messageNouveauClient").classList.add("hidden");
+            
+            const modal = document.getElementById("modalNouveauClient");
+            const overlay = modal;
+            
+            overlay.classList.add('active');
+            modal.querySelector('.modal').classList.add('active');
+        }
 
-        demandes.forEach((demande, index) => {
-          const tr = document.createElement("tr");
-          tr.className =
-            "hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 transition-all duration-200";
-          tr.innerHTML = `
+        function creerNouveauClient() {
+            const nom = document.getElementById("nouveauClientNom").value.trim();
+            const email = document.getElementById("nouveauClientEmail").value.trim();
+            const telephone = document.getElementById("nouveauClientTelephone").value.trim();
+            const adresse = document.getElementById("nouveauClientAdresse").value.trim();
+
+            // Validation
+            if (!nom) {
+                afficherMessageNouveauClient("Le nom du client est obligatoire", "error");
+                return;
+            }
+
+            // Vérifier si le client existe déjà
+            if (clients.find(client => client.nom.toLowerCase() === nom.toLowerCase())) {
+                afficherMessageNouveauClient("Ce client existe déjà", "error");
+                return;
+            }
+
+            // Créer le nouveau client
+            const nouveauClient = {
+                id: Date.now(),
+                nom,
+                email,
+                telephone,
+                adresse,
+                dateCreation: new Date().toISOString(),
+                createur: utilisateurConnecte.username
+            };
+
+            clients.push(nouveauClient);
+            sauvegarderClients();
+            mettreAJourSelectClients();
+
+            // Sélectionner automatiquement le nouveau client
+            document.getElementById("clientSelect").value = nouveauClient.id;
+            
+            // Remplir automatiquement le contact si disponible
+            if (telephone) {
+                document.getElementById("contact").value = telephone;
+            } else if (email) {
+                document.getElementById("contact").value = email;
+            }
+
+            afficherMessageNouveauClient("Client créé avec succès !", "success");
+            
+            // Fermer le modal après un délai
+            setTimeout(() => {
+                fermerModal('nouveauClient');
+            }, 1500);
+        }
+
+        function afficherMessageNouveauClient(message, type) {
+            const messageDiv = document.getElementById("messageNouveauClient");
+            const messageTexte = document.getElementById("messageNouveauClientTexte");
+            
+            messageTexte.textContent = message;
+            
+            // Changer la couleur selon le type de message
+            if (type === "error") {
+                messageDiv.className = "bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4";
+            } else {
+                messageDiv.className = "bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-4";
+            }
+            
+            messageDiv.classList.remove("hidden");
+        }
+
+        // Fonction pour mettre à jour le contact quand un client est sélectionné
+        document.getElementById("clientSelect").addEventListener("change", function() {
+            const selectedOption = this.options[this.selectedIndex];
+            if (selectedOption.value) {
+                const telephone = selectedOption.getAttribute('data-telephone');
+                const email = selectedOption.getAttribute('data-email');
+                
+                if (telephone) {
+                    document.getElementById("contact").value = telephone;
+                } else if (email) {
+                    document.getElementById("contact").value = email;
+                }
+            }
+        });
+
+        // Fonctions pour la gestion des paramètres
+        function chargerParametres() {
+            const parametresSauvegardes = localStorage.getItem("boussole_parametres");
+            if (parametresSauvegardes) {
+                parametres = JSON.parse(parametresSauvegardes);
+                
+                // Remplir les champs avec les valeurs sauvegardées
+                document.getElementById("nomEntreprise").value = parametres.nomEntreprise || "BOUSSOLE COMMUNICATION";
+                document.getElementById("emailContact").value = parametres.emailContact || "contact@boussole-communication.com";
+                document.getElementById("telephoneContact").value = parametres.telephoneContact || "+225 0757634240";
+                document.getElementById("adresseEntreprise").value = parametres.adresseEntreprise || "";
+                document.getElementById("siteWeb").value = parametres.siteWeb || "";
+            } else {
+                // Valeurs par défaut
+                parametres = {
+                    nomEntreprise: "BOUSSOLE COMMUNICATION",
+                    emailContact: "contact@boussole-communication.com",
+                    telephoneContact: "+225 0757634240",
+                    adresseEntreprise: "",
+                    siteWeb: ""
+                };
+            }
+        }
+
+        function enregistrerParametres() {
+            // Récupérer les valeurs des champs
+            parametres.nomEntreprise = document.getElementById("nomEntreprise").value.trim();
+            parametres.emailContact = document.getElementById("emailContact").value.trim();
+            parametres.telephoneContact = document.getElementById("telephoneContact").value.trim();
+            parametres.adresseEntreprise = document.getElementById("adresseEntreprise").value.trim();
+            parametres.siteWeb = document.getElementById("siteWeb").value.trim();
+
+            // Validation basique
+            if (!parametres.nomEntreprise) {
+                afficherMessageParametres("Le nom de l'entreprise est obligatoire", "error");
+                return;
+            }
+
+            if (!parametres.emailContact) {
+                afficherMessageParametres("L'adresse email est obligatoire", "error");
+                return;
+            }
+
+            if (!parametres.telephoneContact) {
+                afficherMessageParametres("Le téléphone est obligatoire", "error");
+                return;
+            }
+
+            // Sauvegarder dans le localStorage
+            localStorage.setItem("boussole_parametres", JSON.stringify(parametres));
+            
+            // Afficher un message de confirmation
+            afficherMessageParametres("Paramètres enregistrés avec succès !", "success");
+            
+            // Mettre à jour l'affichage dans l'application si nécessaire
+            mettreAJourAffichageParametres();
+        }
+
+        function afficherMessageParametres(message, type) {
+            const messageDiv = document.getElementById("messageParametres");
+            const messageTexte = document.getElementById("messageParametresTexte");
+            
+            messageTexte.textContent = message;
+            
+            // Changer la couleur selon le type de message
+            if (type === "error") {
+                messageDiv.className = "bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4";
+            } else {
+                messageDiv.className = "bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-4";
+            }
+            
+            messageDiv.classList.remove("hidden");
+            
+            // Masquer le message après 3 secondes
+            setTimeout(() => {
+                messageDiv.classList.add("hidden");
+            }, 3000);
+        }
+
+        function mettreAJourAffichageParametres() {
+            // Cette fonction peut être utilisée pour mettre à jour l'affichage
+            // dans l'application avec les nouveaux paramètres
+            console.log("Paramètres mis à jour:", parametres);
+        }
+
+        // Gestion de l'authentification
+        function verifierConnexion() {
+            const utilisateur = localStorage.getItem("boussole_utilisateur");
+            const estConnecte = sessionStorage.getItem("boussole_connecte");
+            
+            if (utilisateur && estConnecte) {
+                utilisateurConnecte = JSON.parse(utilisateur);
+                document.getElementById("userDisplay").textContent = utilisateurConnecte.username;
+                document.getElementById("connexionContainer").classList.add("hidden");
+                document.getElementById("appContainer").classList.remove("hidden");
+                
+                // Charger les demandes
+                const saved = localStorage.getItem("boussole_demandes");
+                if (saved) {
+                    demandes = JSON.parse(saved);
+                }
+                afficherHistorique();
+            } else {
+                document.getElementById("connexionContainer").classList.remove("hidden");
+                document.getElementById("appContainer").classList.add("hidden");
+                document.getElementById("inscriptionContainer").classList.add("hidden");
+            }
+        }
+
+        function basculerInscription() {
+            document.getElementById("connexionContainer").classList.add("hidden");
+            document.getElementById("inscriptionContainer").classList.remove("hidden");
+            document.getElementById("messageInscription").classList.add("hidden");
+        }
+
+        function basculerConnexion() {
+            document.getElementById("inscriptionContainer").classList.add("hidden");
+            document.getElementById("connexionContainer").classList.remove("hidden");
+            document.getElementById("messageErreur").classList.add("hidden");
+        }
+
+        function connexion(username, password) {
+            const utilisateurs = JSON.parse(localStorage.getItem("boussole_utilisateurs") || "[]");
+            const utilisateur = utilisateurs.find(u => u.username === username && u.password === password);
+            
+            if (utilisateur) {
+                utilisateurConnecte = utilisateur;
+                localStorage.setItem("boussole_utilisateur", JSON.stringify(utilisateur));
+                sessionStorage.setItem("boussole_connecte", "true");
+                verifierConnexion();
+                return true;
+            }
+            return false;
+        }
+
+        function inscription(username, password) {
+            const utilisateurs = JSON.parse(localStorage.getItem("boussole_utilisateurs") || "[]");
+            
+            // Vérifier si l'utilisateur existe déjà
+            if (utilisateurs.find(u => u.username === username)) {
+                return { succes: false, message: "Ce nom d'utilisateur existe déjà." };
+            }
+            
+            // Créer le nouvel utilisateur
+            const nouvelUtilisateur = {
+                id: Date.now(),
+                username,
+                password,
+                dateCreation: new Date().toISOString()
+            };
+            
+            utilisateurs.push(nouvelUtilisateur);
+            localStorage.setItem("boussole_utilisateurs", JSON.stringify(utilisateurs));
+            
+            return { succes: true, message: "Compte créé avec succès. Vous pouvez maintenant vous connecter." };
+        }
+
+        function deconnexion() {
+            sessionStorage.removeItem("boussole_connecte");
+            utilisateurConnecte = null;
+            verifierConnexion();
+        }
+
+        // Gestion des formulaires d'authentification
+        document.getElementById("formConnexion").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            
+            if (connexion(username, password)) {
+                // Connexion réussie
+            } else {
+                document.getElementById("messageErreurTexte").textContent = "Nom d'utilisateur ou mot de passe incorrect.";
+                document.getElementById("messageErreur").classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("formInscription").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const username = document.getElementById("newUsername").value;
+            const password = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            
+            if (password !== confirmPassword) {
+                document.getElementById("messageInscriptionTexte").textContent = "Les mots de passe ne correspondent pas.";
+                document.getElementById("messageInscription").classList.remove("hidden");
+                return;
+            }
+            
+            const resultat = inscription(username, password);
+            
+            if (resultat.succes) {
+                alert(resultat.message);
+                basculerConnexion();
+            } else {
+                document.getElementById("messageInscriptionTexte").textContent = resultat.message;
+                document.getElementById("messageInscription").classList.remove("hidden");
+            }
+        });
+
+        // Gestion du menu latéral
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (sidebarCollapsed) {
+                sidebar.classList.remove('sidebar-collapsed');
+                mainContent.classList.remove('main-content-expanded');
+            } else {
+                sidebar.classList.add('sidebar-collapsed');
+                mainContent.classList.add('main-content-expanded');
+            }
+            
+            sidebarCollapsed = !sidebarCollapsed;
+        }
+
+        // Gestion des sections
+        function changerSection(section) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.section-content').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // Afficher la section sélectionnée
+            document.getElementById(`section${section.charAt(0).toUpperCase() + section.slice(1)}`).classList.add('active');
+            
+            // Mettre à jour l'élément actif du menu
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.sidebar-item[onclick="changerSection('${section}')"]`).classList.add('active');
+            
+            // Mettre à jour la section actuelle
+            sectionActuelle = section;
+            
+            // Mettre à jour les données si nécessaire
+            if (section === 'demandes') {
+                afficherHistorique();
+            }
+        }
+
+        // Gestion des modals
+        function ouvrirModal(type) {
+            const modal = document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            const overlay = modal;
+            
+            // Mettre à jour le contenu si nécessaire
+            if (type === 'clients') {
+                mettreAJourClients();
+            } else if (type === 'statistiques') {
+                initialiserStatistiques();
+            } else if (type === 'parametres') {
+                // Charger les paramètres actuels dans le formulaire
+                chargerParametres();
+            }
+            
+            // Activer le modal
+            overlay.classList.add('active');
+            modal.querySelector('.modal').classList.add('active');
+        }
+
+        function fermerModal(type) {
+            const modal = document.getElementById(`modal${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            const overlay = modal;
+            
+            overlay.classList.remove('active');
+            modal.querySelector('.modal').classList.remove('active');
+        }
+
+        function mettreAJourClients() {
+            const listeClients = document.getElementById('listeClients');
+            
+            if (clients.length > 0) {
+                listeClients.innerHTML = clients.map(client => {
+                    const demandesClient = demandes.filter(d => {
+                        const clientTrouve = clients.find(c => c.id.toString() === d.clientId);
+                        return clientTrouve && clientTrouve.nom === client.nom;
+                    });
+                    
+                    return `
+                        <div class="flex justify-between items-center p-4 border rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="flex-1">
+                                <p class="font-bold color-1 text-lg">${client.nom}</p>
+                                <div class="flex flex-wrap gap-4 mt-2 text-sm text-gray-600">
+                                    ${client.email ? `<p>📧 ${client.email}</p>` : ''}
+                                    ${client.telephone ? `<p>📞 ${client.telephone}</p>` : ''}
+                                    ${client.adresse ? `<p>📍 ${client.adresse}</p>` : ''}
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">
+                                    Créé le ${new Date(client.dateCreation).toLocaleDateString('fr-FR')} par ${client.createur}
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-semibold color-2">${demandesClient.length} demande(s)</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                listeClients.innerHTML = '<p class="text-gray-500 text-center py-8">Aucun client enregistré</p>';
+            }
+        }
+
+        // Fonctions pour les statistiques
+        function initialiserStatistiques() {
+            // Détruire les graphiques existants
+            Object.values(chartInstances).forEach(chart => {
+                if (chart) chart.destroy();
+            });
+            chartInstances = {};
+
+            // Mettre à jour les statistiques
+            mettreAJourStatsGenerales();
+            creerGraphiqueMensuel();
+            creerGraphiqueTravaux();
+            creerGraphiqueTendances();
+            mettreAJourTopClients();
+        }
+
+        function mettreAJourStatsGenerales() {
+            const total = demandes.length;
+            const maintenant = new Date();
+            const debutMois = new Date(maintenant.getFullYear(), maintenant.getMonth(), 1);
+            const demandesMois = demandes.filter(d => new Date(d.dateDemande) >= debutMois).length;
+            const clientsUniques = [...new Set(demandes.map(d => d.client))].length;
+            
+            // Calculer la moyenne mensuelle
+            let moyenneMensuelle = 0;
+            if (demandes.length > 0) {
+                const dates = demandes.map(d => new Date(d.dateDemande));
+                const plusAncienne = new Date(Math.min(...dates));
+                const moisEcoules = (maintenant.getFullYear() - plusAncienne.getFullYear()) * 12 + maintenant.getMonth() - plusAncienne.getMonth() + 1;
+                moyenneMensuelle = Math.round((total / Math.max(moisEcoules, 1)) * 10) / 10;
+            }
+
+            document.getElementById('statsTotal').textContent = total;
+            document.getElementById('statsMois').textContent = demandesMois;
+            document.getElementById('statsClients').textContent = clientsUniques;
+            document.getElementById('statsMoyenne').textContent = moyenneMensuelle;
+        }
+
+        function creerGraphiqueMensuel() {
+            const ctx = document.getElementById('chartMensuel').getContext('2d');
+            
+            // Calculer les données des 6 derniers mois
+            const maintenant = new Date();
+            const moisData = [];
+            const labels = [];
+            
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(maintenant.getFullYear(), maintenant.getMonth() - i, 1);
+                const moisDebut = new Date(date.getFullYear(), date.getMonth(), 1);
+                const moisFin = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+                
+                const demandesMois = demandes.filter(d => {
+                    const dateDemande = new Date(d.dateDemande);
+                    return dateDemande >= moisDebut && dateDemande <= moisFin;
+                }).length;
+                
+                moisData.push(demandesMois);
+                labels.push(date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' }));
+            }
+
+            chartInstances.mensuel = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Nombre de demandes',
+                        data: moisData,
+                        backgroundColor: [
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(212, 175, 55, 0.7)',
+                            'rgba(197, 48, 48, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(139, 92, 246, 0.7)',
+                            'rgba(14, 165, 233, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(30, 58, 138)',
+                            'rgb(212, 175, 55)',
+                            'rgb(197, 48, 48)',
+                            'rgb(16, 185, 129)',
+                            'rgb(139, 92, 246)',
+                            'rgb(14, 165, 233)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: 'white',
+                            bodyColor: 'white',
+                            borderColor: '#1e3a8a',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        function creerGraphiqueTravaux() {
+            const ctx = document.getElementById('chartTravaux').getContext('2d');
+            
+            // Analyser les types de travaux
+            const travauxCount = {};
+            demandes.forEach(demande => {
+                const travaux = demande.travauxDemande.toLowerCase();
+                travauxCount[travaux] = (travauxCount[travaux] || 0) + 1;
+            });
+
+            const labels = Object.keys(travauxCount);
+            const data = Object.values(travauxCount);
+            const backgroundColors = [
+                'rgba(30, 58, 138, 0.8)',
+                'rgba(212, 175, 55, 0.8)',
+                'rgba(197, 48, 48, 0.8)',
+                'rgba(16, 185, 129, 0.8)',
+                'rgba(139, 92, 246, 0.8)',
+                'rgba(14, 165, 233, 0.8)',
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(236, 72, 153, 0.8)'
+            ];
+
+            chartInstances.travaux = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors.slice(0, labels.length),
+                        borderColor: 'white',
+                        borderWidth: 3,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function creerGraphiqueTendances() {
+            const ctx = document.getElementById('chartTendances').getContext('2d');
+            
+            // Calculer les tendances sur 6 mois
+            const maintenant = new Date();
+            const moisData = [];
+            const labels = [];
+            
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(maintenant.getFullYear(), maintenant.getMonth() - i, 1);
+                const moisDebut = new Date(date.getFullYear(), date.getMonth(), 1);
+                const moisFin = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+                
+                const demandesMois = demandes.filter(d => {
+                    const dateDemande = new Date(d.dateDemande);
+                    return dateDemande >= moisDebut && dateDemande <= moisFin;
+                }).length;
+                
+                moisData.push(demandesMois);
+                labels.push(date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }));
+            }
+
+            chartInstances.tendances = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Demandes',
+                        data: moisData,
+                        borderColor: 'rgb(30, 58, 138)',
+                        backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: 'rgb(30, 58, 138)',
+                        pointBorderColor: 'white',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'nearest'
+                    },
+                    animation: {
+                        duration: 1000
+                    }
+                }
+            });
+        }
+
+        function mettreAJourTopClients() {
+            const topClientsContainer = document.getElementById('topClients');
+            
+            // Compter les demandes par client
+            const clientCount = {};
+            demandes.forEach(demande => {
+                clientCount[demande.client] = (clientCount[demande.client] || 0) + 1;
+            });
+
+            // Trier et prendre le top 5
+            const topClients = Object.entries(clientCount)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+
+            if (topClients.length > 0) {
+                topClientsContainer.innerHTML = topClients.map(([client, count], index) => {
+                    const pourcentage = Math.round((count / demandes.length) * 100);
+                    return `
+                        <div class="flex items-center justify-between p-4 bg-gradient-to-r from-gray-50 to-white rounded-lg border">
+                            <div class="flex items-center gap-4">
+                                <div class="w-8 h-8 rounded-full bg-color-1 text-white flex items-center justify-center font-bold">
+                                    ${index + 1}
+                                </div>
+                                <div>
+                                    <p class="font-bold color-1">${client}</p>
+                                    <p class="text-sm text-gray-500">${count} demande(s)</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="w-32 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-color-1 h-2 rounded-full" style="width: ${pourcentage}%"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">${pourcentage}% du total</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                topClientsContainer.innerHTML = '<p class="text-gray-500 text-center py-4">Aucune donnée disponible</p>';
+            }
+        }
+
+        // Fonctions de l'application principale
+        function basculerVue() {
+            if (vueActuelle === "formulaire") {
+                // Passer à l'historique
+                document.getElementById("formulaireContainer").classList.add("hidden");
+                document.getElementById("historiqueContainer").classList.remove("hidden");
+                vueActuelle = "historique";
+                afficherHistorique();
+            } else {
+                // Retourner au formulaire
+                document.getElementById("historiqueContainer").classList.add("hidden");
+                document.getElementById("formulaireContainer").classList.remove("hidden");
+                vueActuelle = "formulaire";
+            }
+        }
+
+        function annulerFormulaire() {
+            if (
+                confirm(
+                    "⚠ Voulez-vous vraiment annuler ?\n\nLes données saisies seront perdues."
+                )
+            ) {
+                viderFormulaire();
+                editingId = null;
+                document.getElementById("titreFormulaire").textContent = "Nouvelle demande";
+            }
+        }
+
+        function viderFormulaire() {
+            document.getElementById("clientSelect").value = "";
+            document.getElementById("dateDemande").valueAsDate = new Date();
+            document.getElementById("contact").value = "";
+            document.getElementById("travauxDemande").value = "";
+            document.getElementById("commentaire").value = "";
+        }
+
+        function enregistrerDemande() {
+            const clientSelect = document.getElementById("clientSelect");
+            const clientId = clientSelect.value;
+            const clientNom = clientSelect.options[clientSelect.selectedIndex].textContent;
+            const dateDemande = document.getElementById("dateDemande").value;
+            const contact = document.getElementById("contact").value.trim();
+            const travauxDemande = document.getElementById("travauxDemande").value.trim();
+            const commentaire = document.getElementById("commentaire").value.trim();
+
+            if (!clientId || !dateDemande || !contact || !travauxDemande) {
+                alert("⚠ Veuillez remplir tous les champs obligatoires (*)");
+                return;
+            }
+
+            const demande = {
+                id: editingId || Date.now(),
+                clientId,
+                client: clientNom,
+                dateDemande,
+                contact,
+                travauxDemande,
+                commentaire,
+                createur: utilisateurConnecte.username,
+                dateCreation: editingId
+                    ? demandes.find((d) => d.id === editingId).dateCreation
+                    : new Date().toLocaleString("fr-FR"),
+            };
+
+            if (editingId) {
+                const index = demandes.findIndex((d) => d.id === editingId);
+                demandes[index] = demande;
+                afficherMessage("✓ Modification réussie !", "La demande a été mise à jour avec succès.");
+                editingId = null;
+                document.getElementById("titreFormulaire").textContent = "Nouvelle demande";
+            } else {
+                demandes.push(demande);
+                afficherMessage("✓ Enregistrement réussi !", "Votre demande a été enregistrée avec succès.");
+            }
+
+            localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
+            viderFormulaire();
+            afficherHistorique();
+        }
+
+        function afficherMessage(titre, texte) {
+            const message = document.getElementById("messageSucces");
+            message.querySelector("p:first-of-type").textContent = titre;
+            document.getElementById("messageTexte").textContent = texte;
+            message.classList.remove("hidden");
+            message.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => message.classList.add("hidden"), 4000);
+        }
+
+        function afficherHistorique() {
+            const corpsTableau = document.getElementById("corpsTableau");
+            const tableauHistorique = document.getElementById("tableauHistorique");
+            const listeVide = document.getElementById("listeVide");
+            const compteur = document.getElementById("compteur");
+
+            compteur.textContent = demandes.length;
+
+            if (demandes.length === 0) {
+                tableauHistorique.classList.add("hidden");
+                listeVide.classList.remove("hidden");
+                return;
+            }
+
+            tableauHistorique.classList.remove("hidden");
+            listeVide.classList.add("hidden");
+
+            corpsTableau.innerHTML = "";
+
+            demandes.forEach((demande, index) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 transition-all duration-200";
+                tr.innerHTML = `
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-color-1 text-white font-bold text-sm">
                             ${index + 1}
                         </span>
                     </td>
                     <td class="px-6 py-4">
-                        <div class="text-sm font-bold text-gray-900">${
-                          demande.client
-                        }</div>
-                        <div class="text-xs text-gray-500">${
-                          demande.dateCreation
-                        }</div>
+                        <div class="text-sm font-bold color-1">${demande.client}</div>
+                        <div class="text-xs text-gray-500">${demande.dateCreation}</div>
+                        <div class="text-xs color-1">Créé par: ${demande.createur}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                        ${new Date(demande.dateDemande).toLocaleDateString(
-                          "fr-FR"
-                        )}
+                        ${new Date(demande.dateDemande).toLocaleDateString("fr-FR")}
                     </td>
-                    <td class="px-6 py-4 text-sm text-gray-600">${
-                      demande.contact
-                    }</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${demande.contact}</td>
                     <td class="px-6 py-4 text-sm text-gray-600">
-                        <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">
+                        <span class="inline-block bg-blue-100 color-1 px-3 py-1 rounded-full font-semibold">
                             ${demande.travauxDemande}
                         </span>
                     </td>
@@ -589,7 +2091,7 @@
                         <div class="flex justify-center gap-2">
                             <button
                                 onclick="modifierDemande(${demande.id})"
-                                class="group relative p-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
+                                class="group relative p-2 bg-color-2 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
                                 title="Modifier"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -599,7 +2101,7 @@
                             </button>
                             <button
                                 onclick="supprimerDemande(${demande.id})"
-                                class="group relative p-2 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
+                                class="group relative p-2 bg-color-3 text-white rounded-lg hover:shadow-lg transition-all transform hover:scale-110"
                                 title="Supprimer"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -623,118 +2125,101 @@
                         </div>
                     </td>
                 `;
-          corpsTableau.appendChild(tr);
-        });
-      }
-
-      function modifierDemande(id) {
-        const demande = demandes.find((d) => d.id === id);
-        if (!demande) return;
-
-        editingId = id;
-        document.getElementById("client").value = demande.client;
-        document.getElementById("dateDemande").value = demande.dateDemande;
-        document.getElementById("contact").value = demande.contact;
-        document.getElementById("travauxDemande").value =
-          demande.travauxDemande;
-        document.getElementById("commentaire").value = demande.commentaire;
-
-        document.getElementById("titreFormulaire").textContent =
-          "Modifier la demande";
-
-        // Basculer vers le formulaire
-        document.getElementById("historiqueContainer").classList.add("hidden");
-        document
-          .getElementById("formulaireContainer")
-          .classList.remove("hidden");
-        vueActuelle = "formulaire";
-
-        document
-          .getElementById("formulaireContainer")
-          .scrollIntoView({ behavior: "smooth" });
-      }
-
-      function supprimerDemande(id) {
-        if (
-          !confirm(
-            "⚠️ Êtes-vous sûr de vouloir supprimer cette demande ?\n\nCette action est irréversible."
-          )
-        ) {
-          return;
+                corpsTableau.appendChild(tr);
+            });
         }
 
-        demandes = demandes.filter((d) => d.id !== id);
-        localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
-        afficherHistorique();
-        afficherMessage(
-          "🗑️ Suppression réussie !",
-          "La demande a été supprimée avec succès."
-        );
-      }
+        function modifierDemande(id) {
+            const demande = demandes.find((d) => d.id === id);
+            if (!demande) return;
 
-      function imprimerDemande(id) {
-        const demande = demandes.find((d) => d.id === id);
-        if (!demande) return;
+            editingId = id;
+            document.getElementById("clientSelect").value = demande.clientId;
+            document.getElementById("dateDemande").value = demande.dateDemande;
+            document.getElementById("contact").value = demande.contact;
+            document.getElementById("travauxDemande").value = demande.travauxDemande;
+            document.getElementById("commentaire").value = demande.commentaire;
 
-        const zoneImpression = document.getElementById("zoneImpression");
-        zoneImpression.innerHTML = `
+            document.getElementById("titreFormulaire").textContent = "Modifier la demande";
+
+            // Basculer vers le formulaire
+            document.getElementById("historiqueContainer").classList.add("hidden");
+            document.getElementById("formulaireContainer").classList.remove("hidden");
+            vueActuelle = "formulaire";
+
+            document.getElementById("formulaireContainer").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function supprimerDemande(id) {
+            if (
+                !confirm(
+                    "⚠ Êtes-vous sûr de vouloir supprimer cette demande ?\n\nCette action est irréversible."
+                )
+            ) {
+                return;
+            }
+
+            demandes = demandes.filter((d) => d.id !== id);
+            localStorage.setItem("boussole_demandes", JSON.stringify(demandes));
+            afficherHistorique();
+            afficherMessage("🗑 Suppression réussie !", "La demande a été supprimée avec succès.");
+        }
+
+        function imprimerDemande(id) {
+            const demande = demandes.find((d) => d.id === id);
+            if (!demande) return;
+
+            const zoneImpression = document.getElementById("zoneImpression");
+            zoneImpression.innerHTML = `
                 <div style="padding: 40px; font-family: Arial, sans-serif;">
-                    <div style="text-align: center; margin-bottom: 40px; border-bottom: 3px solid #1e40af; padding-bottom: 20px;">
-                        <h1 style="color: #1e40af; font-size: 36px; margin: 0;">BOUSSOLE COMMUNICATION</h1>
-                        <h2 style="color: #4b5563; font-size: 24px; margin: 10px 0 0 0;">DEMANDE DE TRAVAUX</h2>
+                    <div style="text-align: center; margin-bottom: 40px; border-bottom: 3px solid #1e3a8a; padding-bottom: 20px;">
+                        <h1 style="color: #1e3a8a; font-size: 36px; margin: 0; font-weight: 900;">BOUSSOLE</h1>
+                        <h2 style="color: #d4af37; font-size: 24px; margin: 10px 0 0 0; font-weight: bold;">COMMUNICATION</h2>
+                        <div style="height: 3px; width: 120px; margin: 10px auto; background: linear-gradient(90deg, #1e3a8a, #d4af37, #c53030); border-radius: 2px;"></div>
+                        <h3 style="color: #4b5563; font-size: 18px; margin: 15px 0 0 0;">DEMANDE DE TRAVAUX</h3>
                     </div>
                     
                     <div style="margin: 30px 0;">
                         <table style="width: 100%; border-collapse: collapse;">
                             <tr style="border-bottom: 1px solid #d1d5db;">
-                                <td style="padding: 15px; font-weight: bold; color: #374151; width: 200px;">Client:</td>
-                                <td style="padding: 15px; color: #111827;">${
-                                  demande.client
-                                }</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a; width: 200px;">Client:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.client}</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #d1d5db;">
-                                <td style="padding: 15px; font-weight: bold; color: #374151;">Date de demande:</td>
-                                <td style="padding: 15px; color: #111827;">${new Date(
-                                  demande.dateDemande
-                                ).toLocaleDateString("fr-FR")}</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a;">Date de demande:</td>
+                                <td style="padding: 15px; color: #111827;">${new Date(demande.dateDemande).toLocaleDateString("fr-FR")}</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #d1d5db;">
-                                <td style="padding: 15px; font-weight: bold; color: #374151;">Contact:</td>
-                                <td style="padding: 15px; color: #111827;">${
-                                  demande.contact
-                                }</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a;">Contact:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.contact}</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #d1d5db;">
-                                <td style="padding: 15px; font-weight: bold; color: #374151;">Travaux demandé:</td>
-                                <td style="padding: 15px; color: #111827;">${
-                                  demande.travauxDemande
-                                }</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a;">Travaux demandé:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.travauxDemande}</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #d1d5db;">
-                                <td style="padding: 15px; font-weight: bold; color: #374151; vertical-align: top;">Commentaire:</td>
-                                <td style="padding: 15px; color: #111827;">${
-                                  demande.commentaire || "Aucun commentaire"
-                                }</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a; vertical-align: top;">Commentaire:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.commentaire || "Aucun commentaire"}</td>
                             </tr>
                             <tr>
-                                <td style="padding: 15px; font-weight: bold; color: #374151;">Date d'enregistrement:</td>
-                                <td style="padding: 15px; color: #111827;">${
-                                  demande.dateCreation
-                                }</td>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a;">Créé par:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.createur}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px; font-weight: bold; color: #1e3a8a;">Date d'enregistrement:</td>
+                                <td style="padding: 15px; color: #111827;">${demande.dateCreation}</td>
                             </tr>
                         </table>
                     </div>
 
                     <div style="margin-top: 60px; padding-top: 20px; border-top: 1px solid #d1d5db; text-align: center; color: #6b7280; font-size: 12px;">
-                        <p>Document généré le ${new Date().toLocaleString(
-                          "fr-FR"
-                        )}</p>
+                        <p>Document généré le ${new Date().toLocaleString("fr-FR")}</p>
                     </div>
                 </div>
             `;
 
-        window.print();
-      }
+            window.print();
+        }
     </script>
-  </body>
+</body>
 </html>
